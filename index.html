@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Welcome, Nick — a packet for Japan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper:        oklch(0.965 0.012 85);
+    --paper-2:      oklch(0.935 0.018 78);
+    --ink:          oklch(0.22 0.018 60);
+    --ink-2:        oklch(0.38 0.018 60);
+    --ink-mute:     oklch(0.52 0.014 60);
+    --rule:         oklch(0.82 0.02 75);
+    --accent:       oklch(0.58 0.14 35);
+    --accent-ink:   oklch(0.44 0.12 30);
+    --tape:         oklch(0.86 0.04 85 / 0.55);
+    --stamp:        oklch(0.52 0.14 25);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    background-image:
+      radial-gradient(1200px 700px at 80% -10%, oklch(from var(--accent) l c h / 0.05), transparent 60%),
+      radial-gradient(800px 500px at -10% 60%, oklch(from var(--accent) l c h / 0.04), transparent 60%);
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 3px, oklch(from var(--ink) l c h / 0.012) 3px 4px),
+      repeating-linear-gradient(90deg, transparent 0 3px, oklch(from var(--ink) l c h / 0.012) 3px 4px);
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+    z-index: 0;
+  }
+  main { position: relative; z-index: 1; }
+
+  .page {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 72px 56px;
+  }
+
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); }
+  .hand { font-family: "Caveat", cursive; }
+  .display { font-family: "Instrument Serif", "Fraunces", serif; }
+  em.italic { font-style: italic; font-family: "Fraunces", serif; font-weight: 400; }
+
+  hr.rule {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 48px 0;
+  }
+
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .kicker::before {
+    content: ""; width: 28px; height: 1px; background: var(--ink-mute);
+  }
+
+  .stamp {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--stamp);
+    border: 1.5px solid currentColor;
+    padding: 5px 9px;
+    border-radius: 3px;
+    transform: rotate(-4deg);
+    opacity: 0.85;
+  }
+
+  .hero {
+    padding-top: 88px;
+    padding-bottom: 40px;
+    position: relative;
+  }
+  .hero .jp {
+    position: absolute;
+    top: 56px; right: 56px;
+    font-family: "Fraunces", serif;
+    font-size: 14px;
+    color: var(--ink-mute);
+    text-align: right;
+    line-height: 1.4;
+  }
+  .hero .jp .big {
+    font-size: 22px;
+    color: var(--ink-2);
+    letter-spacing: 0.04em;
+  }
+
+  .hero h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 300;
+    font-size: clamp(64px, 10vw, 148px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 18px 0 0;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 .nick {
+    font-style: italic;
+    color: var(--accent-ink);
+    font-weight: 400;
+  }
+  .hero h1 .amp {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-mute);
+  }
+  .hero .sub {
+    margin-top: 28px;
+    max-width: 560px;
+    font-size: 19px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .hero .sub em.italic { color: var(--accent-ink); }
+
+  .hero .meta {
+    display: flex;
+    gap: 36px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .hero .meta > div { min-width: 0; }
+  .hero .meta .label { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 6px; }
+  .hero .meta .val { font-family: "Fraunces", serif; font-size: 18px; color: var(--ink); }
+
+  .postcard-wrap { margin: 72px 0 32px; position: relative; }
+  .postcard {
+    position: relative;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 40px 44px 44px;
+    box-shadow:
+      0 1px 0 oklch(from var(--ink) l c h / 0.04),
+      0 20px 40px -24px oklch(from var(--ink) l c h / 0.15),
+      0 40px 80px -40px oklch(from var(--ink) l c h / 0.12);
+    transform: rotate(-0.4deg);
+  }
+  .postcard::before, .postcard::after {
+    content: ""; position: absolute;
+    width: 82px; height: 22px;
+    background: var(--tape);
+    border: 1px solid oklch(from var(--ink) l c h / 0.06);
+  }
+  .postcard::before { top: -10px; left: 40px; transform: rotate(-6deg); }
+  .postcard::after  { top: -10px; right: 60px; transform: rotate(5deg); }
+
+  .postcard .grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 44px;
+  }
+  .postcard h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 38px;
+    line-height: 1.1;
+    margin: 10px 0 18px;
+    letter-spacing: -0.01em;
+  }
+  .postcard p { color: var(--ink-2); font-size: 16.5px; line-height: 1.65; }
+  .postcard p + p { margin-top: 14px; }
+  .postcard .signoff {
+    margin-top: 28px;
+    font-family: "Caveat", cursive;
+    font-size: 32px;
+    color: var(--accent-ink);
+    line-height: 1;
+  }
+  .postcard .signoff small {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .addr {
+    border-left: 1px dashed var(--rule);
+    padding-left: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .addr .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-bottom: 1px dotted var(--rule); padding-bottom: 10px; }
+  .addr .row:last-child { border-bottom: 0; }
+  .addr .row .k { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); }
+  .addr .row .v { font-family: "Fraunces", serif; font-size: 17px; color: var(--ink); text-align: right; }
+  .addr .row .v em { font-style: italic; color: var(--accent-ink); }
+
+  .addr .stamp-box {
+    align-self: flex-end;
+    width: 110px; height: 130px;
+    border: 1.5px dashed var(--rule);
+    position: relative;
+    display: grid; place-items: center;
+    text-align: center;
+    padding: 10px;
+  }
+  .addr .stamp-box .inner {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.1;
+    color: var(--accent-ink);
+  }
+  .addr .stamp-box .inner small { display: block; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ink-mute); font-style: normal; margin-top: 6px; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 32px; gap: 24px; flex-wrap: wrap; }
+  .sec-head h3 {
+    font-family: "Fraunces", serif;
+    font-weight: 300;
+    font-size: 54px;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin: 0;
+  }
+  .sec-head h3 em { font-style: italic; color: var(--accent-ink); }
+  .sec-head .tag { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+  .sec-intro { max-width: 620px; font-size: 17px; color: var(--ink-2); line-height: 1.6; }
+
+  .itin { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 40px; border-top: 1px solid var(--rule); }
+  .day {
+    display: grid;
+    grid-template-columns: 160px 1fr 240px;
+    gap: 32px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .day .when { position: relative; }
+  .day .when .num {
+    font-family: "Fraunces", serif;
+    font-weight: 300;
+    font-size: 72px;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .day .when .num em { font-style: italic; color: var(--accent-ink); }
+  .day .when .date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 8px;
+  }
+  .day .when .place {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 22px;
+    margin-top: 4px;
+    color: var(--ink-2);
+  }
+
+  .day .body h4 {
+    font-family: "Fraunces", serif;
+    font-weight: 400;
+    font-size: 26px;
+    margin: 0 0 6px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .day .body h4 em { font-style: italic; color: var(--accent-ink); }
+  .day .body .lede { color: var(--ink-2); font-size: 16px; margin: 0 0 16px; }
+
+  .beats { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .beats li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 6px 0;
+    border-top: 1px dotted var(--rule);
+  }
+  .beats li:first-child { border-top: 0; }
+  .beats .t { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-mute); padding-top: 2px; }
+  .beats .d { font-size: 15.5px; color: var(--ink); line-height: 1.5; }
+  .beats .d b { font-weight: 500; color: var(--ink); }
+  .beats .d .note { font-family: "Caveat", cursive; font-size: 17px; color: var(--accent-ink); margin-left: 6px; }
+
+  .day .aside {
+    border-left: 1px solid var(--rule);
+    padding-left: 24px;
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
+  .day .aside .photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background:
+      repeating-linear-gradient(135deg,
+        oklch(from var(--ink) l c h / 0.04) 0 8px,
+        transparent 8px 16px),
+      var(--paper-2);
+    border: 1px solid var(--rule);
+    display: flex; align-items: flex-end;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    position: relative;
+  }
+  .day .aside .photo::before {
+    content: ""; position: absolute; top: -8px; left: 20px;
+    width: 54px; height: 16px;
+    background: var(--tape);
+    transform: rotate(-4deg);
+    border: 1px solid oklch(from var(--ink) l c h / 0.05);
+  }
+  .day .aside .caption { font-family: "Instrument Serif", serif; font-style: italic; font-size: 15px; color: var(--ink-2); line-height: 1.4; }
+  .day .aside .caption small { display: block; font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 10px; letter-spacing: 0.15em; color: var(--ink-mute); margin-top: 6px; text-transform: uppercase; }
+
+  .map-wrap { margin-top: 24px; position: relative; }
+  .map {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .map .legend {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 12px 14px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    line-height: 1.9;
+  }
+  .map .legend .dot { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .map .compass {
+    position: absolute; top: 18px; right: 18px;
+    font-family: "Instrument Serif", serif; font-style: italic; font-size: 22px; color: var(--ink-mute);
+    text-align: center; line-height: 1;
+  }
+  .map .compass small { display: block; font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 9px; letter-spacing: 0.2em; margin-top: 4px; }
+
+  .ramen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .rcard {
+    border: 1px solid var(--rule);
+    padding: 20px 20px 22px;
+    background: var(--paper-2);
+    position: relative;
+  }
+  .rcard .rank {
+    font-family: "Fraunces", serif;
+    font-weight: 300;
+    font-size: 64px;
+    line-height: 0.9;
+    color: var(--accent-ink);
+    font-style: italic;
+  }
+  .rcard h5 {
+    font-family: "Fraunces", serif;
+    font-weight: 400;
+    font-size: 22px;
+    margin: 12px 0 2px;
+    letter-spacing: -0.005em;
+  }
+  .rcard .where { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 12px; }
+  .rcard p { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+  .rcard .order { margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--rule); font-family: "Instrument Serif", serif; font-style: italic; font-size: 15px; color: var(--ink); }
+  .rcard .order b { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--ink-mute); margin-right: 8px; }
+
+  .phrases {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 28px;
+  }
+  .ph {
+    background: var(--paper);
+    padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .ph .en { font-family: "Fraunces", serif; font-size: 20px; font-style: italic; color: var(--ink); }
+  .ph .jp { font-family: "Fraunces", serif; font-size: 15px; color: var(--ink-2); }
+  .ph .say { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--ink-mute); }
+  .ph .use { font-family: "Caveat", cursive; font-size: 17px; color: var(--accent-ink); margin-top: 2px; }
+
+  .colophon {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: end;
+  }
+  .colophon p { margin: 0; font-size: 14px; color: var(--ink-mute); line-height: 1.6; }
+  .colophon .right { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); line-height: 1.9; }
+  .colophon .sig {
+    font-family: "Caveat", cursive;
+    font-size: 42px;
+    color: var(--accent-ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .page { padding: 48px 24px; }
+    .hero .jp { position: static; text-align: left; margin-bottom: 16px; }
+    .postcard .grid { grid-template-columns: 1fr; gap: 28px; }
+    .addr { border-left: 0; padding-left: 0; border-top: 1px dashed var(--rule); padding-top: 24px; }
+    .day { grid-template-columns: 1fr; gap: 16px; }
+    .day .aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 16px; }
+    .ramen { grid-template-columns: 1fr; }
+    .phrases { grid-template-columns: 1fr; }
+    .colophon { grid-template-columns: 1fr; text-align: left; }
+    .colophon .right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="page">
+
+    <section class="hero">
+      <div class="jp">
+        <div class="big">ようこそ、ニック</div>
+        <div>a welcome packet, hand-assembled</div>
+      </div>
+
+      <span class="kicker">No. 01 &nbsp;·&nbsp; Prepared for a very specific visitor</span>
+
+      <h1>
+        Welcome back,<br/>
+        <span class="nick">Nick</span>.
+      </h1>
+
+      <p class="sub">
+        You've been here once. This time is <em class="italic">different</em>. Fewer checklists,
+        more long lunches. Two places, done properly — the mountain, and the city that refuses to be quiet.
+        Everything inside has been chosen with you in mind.
+      </p>
+
+      <div class="meta">
+        <div>
+          <div class="label">Guest</div>
+          <div class="val">Nick</div>
+        </div>
+        <div>
+          <div class="label">Trip №</div>
+          <div class="val">002 &nbsp;·&nbsp; the return</div>
+        </div>
+        <div>
+          <div class="label">Focus</div>
+          <div class="val">Fuji-goko &amp; Hiroshima</div>
+        </div>
+        <div>
+          <div class="label">Agenda</div>
+          <div class="val">Eat. Soak. Wander.</div>
+        </div>
+        <div>
+          <div class="label">Prepared by</div>
+          <div class="val">—, with feeling</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="postcard-wrap">
+      <div class="postcard">
+        <div class="grid">
+          <div>
+            <span class="kicker">A letter, up front</span>
+            <h2>Nick —<br/>I'm glad you're coming.</h2>
+            <p>
+              Last time you did Japan the way people do it the first time: fast,
+              wide, a little dazed. This packet does the opposite. Two bases, short
+              trains, afternoons left open. A ramen shortlist I'd stake a small reputation on.
+              One onsen town where the mountain shows up if it feels like it.
+            </p>
+            <p>
+              There will be <em class="italic">girls</em> — there always are — so you'll find a
+              couple of bars worth showing up to. I'm not running your love life, just setting the table.
+            </p>
+            <p>Everything in here is editable. None of it is mandatory. Just a scaffold, from me.</p>
+            <div class="signoff">
+              see you at the gate —
+              <small>hand-assembled · one copy only</small>
+            </div>
+          </div>
+
+          <div class="addr">
+            <div class="row"><span class="k">To</span><span class="v">Nick <em>— room tba</em></span></div>
+            <div class="row"><span class="k">From</span><span class="v">Your friend in Tokyo</span></div>
+            <div class="row"><span class="k">Subject</span><span class="v">Eight good days</span></div>
+            <div class="row"><span class="k">Contents</span><span class="v">1 × letter · 1 × itinerary<br/>1 × map · 1 × ramen list</span></div>
+            <div class="row"><span class="k">Weather</span><span class="v">Crisp. Bring a jacket.</span></div>
+            <div class="row"><span class="k">Tone</span><span class="v"><em>warm · unhurried</em></span></div>
+            <div class="stamp-box">
+              <div class="inner">
+                日本<br/>
+                ¥ ∞
+                <small>postage · paid in advance</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section>
+      <div class="sec-head">
+        <h3>The <em>itinerary</em>.</h3>
+        <span class="tag">§ 02 &nbsp;·&nbsp; eight days, two bases</span>
+      </div>
+      <p class="sec-intro">
+        Tokyo arrival handled separately — this is the good part. Three nights by the lakes,
+        three nights in Hiroshima, two floating days to spend however the weather and the mood direct.
+      </p>
+
+      <div class="itin">
+
+        <article class="day">
+          <div class="when">
+            <div class="num"><em>01</em></div>
+            <div class="date">day one · fri</div>
+            <div class="place">Kawaguchiko</div>
+          </div>
+          <div class="body">
+            <h4>Arrive slow. <em>Meet the mountain.</em></h4>
+            <p class="lede">Bus from Shinjuku, straight to the lake. Nothing else on the docket.</p>
+            <ul class="beats">
+              <li><span class="t">14:30</span><span class="d"><b>Check in</b> — ryokan on the north shore. Tatami. Yukata. Tea on the low table. <span class="note">don't nap</span></span></li>
+              <li><span class="t">17:00</span><span class="d"><b>First onsen</b>. The outdoor one. Steam, then cold air, then steam again.</span></li>
+              <li><span class="t">19:00</span><span class="d"><b>Kaiseki dinner</b> in-house. Twelve plates, small portions, river fish. You'll sleep well.</span></li>
+            </ul>
+          </div>
+          <aside class="aside">
+            <div class="photo">// fuji, from the room window, 06:12</div>
+            <div class="caption">North-shore light is the good light. Wake up once at six, then go back to sleep.<small>note · by hand</small></div>
+          </aside>
+        </article>
+
+        <article class="day">
+          <div class="when">
+            <div class="num"><em>02</em></div>
+            <div class="date">day two · sat</div>
+            <div class="place">Fuji Five Lakes</div>
+          </div>
+          <div class="body">
+            <h4>A lake day, <em>properly.</em></h4>
+            <p class="lede">Rent bikes. Eat hōtō at the place with no English sign. Nap outside.</p>
+            <ul class="beats">
+              <li><span class="t">09:00</span><span class="d"><b>Bikes</b> from Kawaguchiko station. Flat loop around the lake, 18km, easy.</span></li>
+              <li><span class="t">12:30</span><span class="d"><b>Hōtō noodles</b> — fat, flat, in miso broth with squash. You'll sweat. This is correct.</span></li>
+              <li><span class="t">15:00</span><span class="d"><b>Chureito pagoda</b>. Yes it's the postcard shot. Yes we're taking it.</span></li>
+              <li><span class="t">19:30</span><span class="d"><b>Izakaya night</b> at a counter run by a grandmother. Six seats. <span class="note">she likes you already</span></span></li>
+            </ul>
+          </div>
+          <aside class="aside">
+            <div class="photo">// pagoda, blue hour, no crowd</div>
+            <div class="caption">Go at 3pm on a weekday. Everyone else goes at sunrise.<small>tip · local</small></div>
+          </aside>
+        </article>
+
+        <article class="day">
+          <div class="when">
+            <div class="num"><em>03</em></div>
+            <div class="date">day three · sun</div>
+            <div class="place">Hakone detour</div>
+          </div>
+          <div class="body">
+            <h4>Open-air museum, <em>then the train.</em></h4>
+            <p class="lede">A hop east. Modern sculpture, wooded trail, bath with a view, then sleeper to Hiroshima.</p>
+            <ul class="beats">
+              <li><span class="t">10:00</span><span class="d"><b>Hakone Open-Air Museum</b>. Picasso pavilion. Moore in the grass. Two hours, no more.</span></li>
+              <li><span class="t">14:00</span><span class="d"><b>Soba lunch</b> at the mill — they grind it out front. Cold noodles, tempura on the side.</span></li>
+              <li><span class="t">21:30</span><span class="d"><b>Shinkansen</b> west. Ekiben from the platform. Beer. Quiet car, please.</span></li>
+            </ul>
+          </div>
+          <aside class="aside">
+            <div class="photo">// open-air, late afternoon</div>
+            <div class="caption">Save energy. Long travel evening — the real week starts tomorrow.<small>pacing · deliberate</small></div>
+          </aside>
+        </article>
+
+        <article class="day">
+          <div class="when">
+            <div class="num"><em>04</em></div>
+            <div class="date">day four · mon</div>
+            <div class="place">Hiroshima</div>
+          </div>
+          <div class="body">
+            <h4>The city, <em>first light.</em></h4>
+            <p class="lede">Memorial in the morning — it's not optional. Afternoon belongs to food and streetcars.</p>
+            <ul class="beats">
+              <li><span class="t">08:30</span><span class="d"><b>Peace Memorial Park &amp; Museum</b>. Go early, go quietly. Leave two hours.</span></li>
+              <li><span class="t">12:00</span><span class="d"><b>Okonomiyaki</b> at a counter upstairs in Okonomimura. Hiroshima-style — layered, not mixed. <span class="note">important distinction.</span></span></li>
+              <li><span class="t">15:00</span><span class="d"><b>Hondori arcade</b>. Bookshop. Coffee. Sit in a park. You're not sightseeing.</span></li>
+              <li><span class="t">20:00</span><span class="d"><b>Nagarekawa at night</b> — the bar street. Jazz listening bar first, then see what the night wants.</span></li>
+            </ul>
+          </div>
+          <aside class="aside">
+            <div class="photo">// peace dome at dawn</div>
+            <div class="caption">Empty at 8am. This is the only time to see it properly.<small>do it · once</small></div>
+          </aside>
+        </article>
+
+        <article class="day">
+          <div class="when">
+            <div class="num"><em>05</em></div>
+            <div class="date">day five · tue</div>
+            <div class="place">Miyajima</div>
+          </div>
+          <div class="body">
+            <h4>Ferry day. <em>Deer and gates.</em></h4>
+            <p class="lede">Floating torii. Free-range deer. Oysters grilled on a half-shell at a stall.</p>
+            <ul class="beats">
+              <li><span class="t">09:30</span><span class="d"><b>Ferry</b> from Miyajimaguchi. 10 minutes, bring the good camera.</span></li>
+              <li><span class="t">11:00</span><span class="d"><b>Itsukushima shrine</b> at high tide. Then up <b>Mt. Misen</b> on the ropeway.</span></li>
+              <li><span class="t">14:00</span><span class="d"><b>Grilled oysters &amp; anago</b> at any stall with smoke coming off it.</span></li>
+              <li><span class="t">19:00</span><span class="d"><b>Dinner back in Hiroshima</b>. Low bar tonight. Convenience-store beer on the hotel roof is fine.</span></li>
+            </ul>
+          </div>
+          <aside class="aside">
+            <div class="photo">// torii at 17:40, against pink</div>
+            <div class="caption">Stay for the last ferry. The gate at sunset is the reason people come.<small>payoff · guaranteed</small></div>
+          </aside>
+        </article>
+
+        <article class="day">
+          <div class="when">
+            <div class="num"><em>06</em></div>
+            <div class="date">day six · wed</div>
+            <div class="place">Onomichi day-trip</div>
+          </div>
+          <div class="body">
+            <h4>A small town on a <em>steep hill.</em></h4>
+            <p class="lede">Train east 90 minutes. Cats, cats, more cats. Ramen with backfat on top.</p>
+            <ul class="beats">
+              <li><span class="t">10:00</span><span class="d"><b>Temple walk</b> — 25 temples on a marked path. Takes a morning. Views the whole way.</span></li>
+              <li><span class="t">13:00</span><span class="d"><b>Onomichi ramen</b>. Soy base, chicken-and-fish broth, a raft of pork fat. See the ramen page.</span></li>
+              <li><span class="t">16:00</span><span class="d"><b>Cat alley</b> &amp; the secondhand bookshops on the hill. Coffee in a converted house.</span></li>
+            </ul>
+          </div>
+          <aside class="aside">
+            <div class="photo">// rooftops down to the shimanami sea</div>
+            <div class="caption">If you rent a bike and ride the Shimanami Kaido — we move day 7 around. Say the word.<small>optional · magnificent</small></div>
+          </aside>
+        </article>
+
+        <article class="day">
+          <div class="when">
+            <div class="num"><em>07</em></div>
+            <div class="date">day seven · thu</div>
+            <div class="place">Floating day</div>
+          </div>
+          <div class="body">
+            <h4>No plan. <em>On purpose.</em></h4>
+            <p class="lede">We hold this one back. Weather, mood, hangover, whim — decide on the morning.</p>
+            <ul class="beats">
+              <li><span class="t">option a</span><span class="d"><b>Repeat Miyajima</b> at a slower pace — walk the backstreets, skip the shrine.</span></li>
+              <li><span class="t">option b</span><span class="d"><b>Iwakuni</b> — the wooden bridge, white snake shrine, a quiet afternoon.</span></li>
+              <li><span class="t">option c</span><span class="d"><b>Nothing</b>. Coffee. Book. Long bath. A haircut at the old barber by the station.</span></li>
+            </ul>
+          </div>
+          <aside class="aside">
+            <div class="photo">// held open</div>
+            <div class="caption">Leave at least one day with no agenda. You'll thank me.<small>rule · house</small></div>
+          </aside>
+        </article>
+
+        <article class="day">
+          <div class="when">
+            <div class="num"><em>08</em></div>
+            <div class="date">day eight · fri</div>
+            <div class="place">Back to Tokyo</div>
+          </div>
+          <div class="body">
+            <h4>Last lunch. <em>Long train.</em></h4>
+            <p class="lede">One quiet morning, a final bowl, then the Shinkansen home.</p>
+            <ul class="beats">
+              <li><span class="t">08:00</span><span class="d"><b>Morning walk</b> along the river. Coffee standing up.</span></li>
+              <li><span class="t">11:30</span><span class="d"><b>Farewell bowl</b> — tsukemen at the place near the station. No queue before noon.</span></li>
+              <li><span class="t">13:40</span><span class="d"><b>Shinkansen</b> east. Four hours. Read something good. Don't plan your next trip yet.</span></li>
+            </ul>
+          </div>
+          <aside class="aside">
+            <div class="photo">// platform, bento in one hand</div>
+            <div class="caption">End on food. End on a train. That's the ending.<small>script · correct</small></div>
+          </aside>
+        </article>
+
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section>
+      <div class="sec-head">
+        <h3>The <em>map</em>.</h3>
+        <span class="tag">§ 03 &nbsp;·&nbsp; roughly where, roughly when</span>
+      </div>
+      <p class="sec-intro">
+        Not to scale. Drawn by hand, cleaned up a bit. The lines are the Shinkansen.
+        The dots are the places you'll actually remember afterwards.
+      </p>
+
+      <div class="map-wrap">
+        <div class="map">
+          <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.1"/>
+              </pattern>
+              <filter id="rough">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/>
+                <feDisplacementMap in="SourceGraphic" scale="1.2"/>
+              </filter>
+            </defs>
+
+            <rect width="1600" height="1000" fill="url(#grid)" style="color: var(--ink)"/>
+
+            <path d="M 180 620 Q 320 580 420 560 T 660 520 Q 780 500 920 510 T 1180 540 Q 1300 560 1420 600 L 1500 650 L 1480 720 Q 1360 740 1220 740 T 960 760 Q 820 770 680 760 T 420 720 Q 300 700 200 680 Z"
+                  fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35" filter="url(#rough)" style="color: var(--ink-mute)"/>
+
+            <text x="780" y="880" font-family="Instrument Serif, serif" font-style="italic" font-size="34" fill="currentColor" opacity="0.35" style="color: var(--ink-mute)">the inland sea</text>
+
+            <path d="M 340 620 Q 520 600 720 580 T 1080 560 Q 1200 560 1280 580 T 1380 610"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" style="color: var(--accent-ink)"/>
+
+            <circle cx="340" cy="620" r="8" fill="currentColor" style="color: var(--accent)"/>
+            <circle cx="340" cy="620" r="18" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4" style="color: var(--accent)"/>
+            <text x="340" y="595" text-anchor="middle" font-family="Fraunces, serif" font-size="26" font-weight="500" fill="currentColor" style="color: var(--ink)">Hiroshima</text>
+            <text x="340" y="650" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="currentColor" style="color: var(--ink-mute)">広島 · days 4–8</text>
+
+            <circle cx="260" cy="690" r="5" fill="currentColor" style="color: var(--accent)"/>
+            <text x="260" y="720" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="18" fill="currentColor" style="color: var(--ink-2)">Miyajima</text>
+            <path d="M 340 620 Q 300 660 265 688" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.5" style="color: var(--ink-mute)"/>
+
+            <circle cx="460" cy="610" r="5" fill="currentColor" style="color: var(--accent)"/>
+            <text x="460" y="590" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="18" fill="currentColor" style="color: var(--ink-2)">Onomichi</text>
+
+            <g transform="translate(1180 520)">
+              <path d="M -60 30 L 0 -50 L 60 30 Z" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--ink-2)"/>
+              <path d="M -30 10 L -10 -15 L 0 -5 L 10 -15 L 30 10 Z" fill="currentColor" opacity="0.3" style="color: var(--ink-mute)"/>
+              <circle cx="0" cy="40" r="8" fill="currentColor" style="color: var(--accent)"/>
+              <text x="0" y="75" text-anchor="middle" font-family="Fraunces, serif" font-size="26" font-weight="500" fill="currentColor" style="color: var(--ink)">Mt. Fuji</text>
+              <text x="0" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="currentColor" style="color: var(--ink-mute)">富士 · days 1–3</text>
+            </g>
+
+            <circle cx="1240" cy="580" r="5" fill="currentColor" style="color: var(--accent)"/>
+            <text x="1260" y="575" font-family="Instrument Serif, serif" font-style="italic" font-size="18" fill="currentColor" style="color: var(--ink-2)">Hakone</text>
+
+            <circle cx="1380" cy="610" r="7" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--ink)"/>
+            <text x="1380" y="598" text-anchor="middle" font-family="Fraunces, serif" font-size="22" font-weight="400" fill="currentColor" style="color: var(--ink-2)">Tokyo</text>
+            <text x="1380" y="640" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="currentColor" style="color: var(--ink-mute)">start · end</text>
+
+            <text x="720" y="540" font-family="Caveat, cursive" font-size="28" fill="currentColor" style="color: var(--accent-ink)" transform="rotate(-4 720 540)">— 4hr shinkansen —</text>
+            <text x="1100" y="440" font-family="Caveat, cursive" font-size="26" fill="currentColor" style="color: var(--accent-ink)" transform="rotate(-6 1100 440)">wake up and see this</text>
+            <path d="M 1120 460 Q 1140 490 1170 505" fill="none" stroke="currentColor" stroke-width="1.2" style="color: var(--accent-ink)"/>
+
+            <text x="260" y="760" font-family="Caveat, cursive" font-size="24" fill="currentColor" style="color: var(--accent-ink)" transform="rotate(2 260 760)">oysters here</text>
+            <path d="M 270 740 Q 265 720 262 700" fill="none" stroke="currentColor" stroke-width="1.2" style="color: var(--accent-ink)"/>
+          </svg>
+
+          <div class="legend">
+            <div><span class="dot"></span> stops</div>
+            <div><span class="dot" style="background: transparent; border: 1px solid currentColor"></span> gateways</div>
+            <div style="margin-top: 4px">— — — shinkansen</div>
+          </div>
+          <div class="compass">N<small>—— not to scale ——</small></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section>
+      <div class="sec-head">
+        <h3>The <em>ramen</em> shortlist.</h3>
+        <span class="tag">§ 04 &nbsp;·&nbsp; three bowls, ranked</span>
+      </div>
+      <p class="sec-intro">
+        You don't need ten. You need three good ones and the discipline to eat them. One per region,
+        each worth a detour, all under ¥1,400.
+      </p>
+
+      <div class="ramen">
+        <div class="rcard">
+          <div class="rank">i.</div>
+          <h5>Onomichi ramen</h5>
+          <div class="where">ONOMICHI · day 6</div>
+          <p>Soy tare, a clean chicken-and-fish broth, and a cap of pork backfat that melts into it as you eat. Chewy flat noodle. A lesson in restraint.</p>
+          <div class="order"><b>Order</b> classic + soft-boiled egg. Skip the extras.</div>
+        </div>
+        <div class="rcard">
+          <div class="rank">ii.</div>
+          <h5>Tsukemen, Hiroshima</h5>
+          <div class="where">HIROSHIMA · day 8</div>
+          <p>Cold noodles, hot dipping broth, dense and savoury. This is the farewell bowl. Find the counter place near the station with the blue curtain.</p>
+          <div class="order"><b>Order</b> medium spice, atsumori (warm noodles).</div>
+        </div>
+        <div class="rcard">
+          <div class="rank">iii.</div>
+          <h5>Lakeside shoyu</h5>
+          <div class="where">KAWAGUCHIKO · day 1 or 2</div>
+          <p>Not famous. Not trying to be. A seven-seat shop behind the station, run by one man who's been at it thirty years. Broth tastes like a held note.</p>
+          <div class="order"><b>Order</b> shoyu, no modifications, trust him.</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section>
+      <div class="sec-head">
+        <h3>A few <em>phrases</em>.</h3>
+        <span class="tag">§ 05 &nbsp;·&nbsp; say these, correctly</span>
+      </div>
+      <p class="sec-intro">
+        You already know konnichiwa. Here are six that punch above their weight — especially
+        the last two, which are for the bar.
+      </p>
+
+      <div class="phrases">
+        <div class="ph">
+          <div class="en">Thank you, that was wonderful.</div>
+          <div class="jp">ごちそうさまでした。</div>
+          <div class="say">go-chi-so-sa-ma desh-ta</div>
+          <div class="use">say it loud when you leave. chef will hear.</div>
+        </div>
+        <div class="ph">
+          <div class="en">Could you recommend something?</div>
+          <div class="jp">おすすめは何ですか？</div>
+          <div class="say">o-su-su-me wa nan-desu-ka</div>
+          <div class="use">the single most useful sentence on this trip.</div>
+        </div>
+        <div class="ph">
+          <div class="en">Excuse me — just one?</div>
+          <div class="jp">すみません、一人です。</div>
+          <div class="say">su-mi-ma-sen, hi-to-ri desu</div>
+          <div class="use">for counters. they'll find you a seat.</div>
+        </div>
+        <div class="ph">
+          <div class="en">Cheers.</div>
+          <div class="jp">乾杯！</div>
+          <div class="say">kam-pai</div>
+          <div class="use">meet the eye. clink low, not high.</div>
+        </div>
+        <div class="ph">
+          <div class="en">Is this seat taken?</div>
+          <div class="jp">ここ、空いていますか？</div>
+          <div class="say">ko-ko, ai-te i-masu-ka</div>
+          <div class="use">the only bar opener you need.</div>
+        </div>
+        <div class="ph">
+          <div class="en">One more, please.</div>
+          <div class="jp">もう一杯、お願いします。</div>
+          <div class="say">mou ip-pai, o-ne-gai-shi-masu</div>
+          <div class="use">works for drinks. works for conversations.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <div>
+        <div class="sig">— welcome back, Nick.</div>
+        <p>
+          This packet is a draft, not a script. Move things. Skip things. Add the wrong turn that
+          becomes the story. The only rule is the one about the floating day.
+        </p>
+      </div>
+      <div class="right">
+        <div>Packet no. 002 &nbsp;·&nbsp; one copy only</div>
+        <div>Hand-assembled in Tokyo</div>
+        <div>Revised as of today</div>
+        <div style="margin-top: 12px;">
+          <span class="stamp">approved · by the mountain</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</main>
+</body>
+</html>
